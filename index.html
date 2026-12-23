@@ -243,7 +243,7 @@ header h1{display:flex;align-items:center;gap:10px}
 .sh-h{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--bg);padding:4px 0 8px}
 .sh-h h3{font-size:18px}
 .allb{width:100%;margin:6px 0 4px}
-.loc{background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:14px;padding:10px 14px;margin:10px 0 6px}.loc h4{margin:0 0 4px;font-size:15px;color:var(--red)}.loc ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.7}.loc a{color:var(--red)}
+.city{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600;color:var(--red)}.city select{flex:1;max-width:220px}.loc{background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:14px;padding:10px 14px;margin:10px 0 6px}.loc h4{margin:0 0 4px;font-size:15px;color:var(--red)}.loc ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.7}.loc a{color:var(--red)}
 .jr{margin-bottom:20px}.jr h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0}.jr h3 small{font-size:12.5px;color:var(--mute);font-weight:400}.jr-s{white-space:nowrap}.jr-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}.jr-h small{color:var(--red);font-weight:600}.jr-h .page-h{margin:0}.jr-s{display:flex;align-items:center;gap:8px;margin:0;font-size:14px}.jr .bar{margin:10px 0 4px}.jr-g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:12px}.jr-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:8px}.jr-f label{margin:0;font-size:13.5px}.jr-f button{grid-column:1/-1}.jt{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.jt th,.jt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}.jt th:first-child,.jt td:first-child{text-align:start}.jt .dn{color:#3f8a64;font-weight:600}.jt .up{color:#b9643d;font-weight:600}.jr-ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.ph{aspect-ratio:3/4;border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;background:var(--card2,transparent) center/cover no-repeat;margin:0;overflow:hidden}.ph span{background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 10px;border-radius:10px;margin:8px;font-size:13px}
 .ipl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.ia{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}.ia.due{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,transparent)}.ia b{display:flex;justify-content:space-between;align-items:center}.ia span{font-size:14px}.ia small{color:var(--mute);font-size:12.5px}.ia .row{margin-top:6px;gap:6px}.ia .row button{min-height:36px;padding:4px 12px;font-size:13.5px}.ie{display:flex;flex-direction:column;gap:6px;margin-top:4px}.ie .row{margin:0}.ia.em{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px}.ia.em .if{margin:0}.if{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:14px}.if input{flex:1}.ipips{display:inline-flex;gap:3px;align-items:center}.ipips i{width:16px;height:6px;border-radius:3px;background:var(--line)}.ipips i.on{background:var(--red)}.ipips em{font-style:normal;font-size:12px;color:var(--red)}.ialert{border-radius:14px;padding:10px 14px;margin:0 0 14px;background:color-mix(in srgb,var(--sun) 18%,transparent);border:1px solid var(--sun);display:flex;flex-direction:column}.ialert span{font-size:14px}.tn.ipl{color:var(--ink)}.tn.ipl b{color:#b9643d}.tn.ipl a{color:var(--red)}
 .shop-h{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}.shop-h small{color:var(--red);font-size:15px}
@@ -372,6 +372,7 @@ header::after{content:"";display:block;height:14px;background:url("data:image/sv
 .fig .sock,.fig .ft{stroke:var(--shoe2)}.fig .sock{stroke-width:7}
 .fig .bra{stroke:var(--top)}.fig .arw{stroke:var(--top);opacity:.75}
 .fig .ab circle{fill:light-dark(#3f4a78,#c9d3f0)}.fig .ab text{fill:light-dark(#fff,#262a4f);font:700 6.5px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle;dominant-baseline:central}
+.ntr{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:10px}.nt{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--bg) 70%,transparent)}.nt b{display:flex;align-items:center;gap:8px;font-size:16px}.nt span{font-size:14px;color:var(--mute)}.nt small{font-size:13px;color:var(--ink)}.nt a{color:var(--red)}.nw{font-style:normal;font-size:11.5px;background:var(--rose);color:#fff;border-radius:999px;padding:1px 8px}
 </style>
 </head>
 <body>
@@ -396,6 +397,7 @@ header::after{content:"";display:block;height:14px;background:url("data:image/sv
    <a href="#plan" data-v="plan">الجدول الأسبوعي</a>
    <a href="#goal" data-v="goal">هدفي ومساري</a>
    <a href="#care" data-v="care">عنايتي</a>
+   <a href="#news" data-v="news">جديد الاهتمامات</a>
    <a href="#period" data-v="period">دورتي</a>
   </nav>
  </div>
@@ -456,7 +458,23 @@ header::after{content:"";display:block;height:14px;background:url("data:image/sv
   <div class="week" id="week"></div>
  </section>
 
-<section id="v-period" hidden>
+<section id="v-news" hidden>
+  <h2 class="page-h">جديد الاهتمامات</h2>
+  <p class="sub" id="news-sub"></p>
+  <div class="panel care">
+   <h3>صيحات العناية الآن <small>ما يتحدث عنه أطباء الجلدية والخبراء</small></h3>
+   <div class="ntr" id="ntr"></div>
+   <p class="note" id="news-src"></p>
+  </div>
+  <div class="panel" style="margin-top:20px" id="shop-panel">
+   <h3 class="shop-h">قائمة مشترياتي <small id="shop-n"></small></h3>
+   <p class="note" style="margin-top:4px">ابدأ بالأساسي: الغسول والمرطب وواقي الشمس، ثم أضيفي منتجاً أو اثنين كل شهر مع الراتب. الأسماء أمثلة مشهورة، والتوفر والأسعار تتغير، فتأكد في المتجر.</p>
+   <label class="city">مدينتي <select id="city"></select></label>
+   <div class="loc" id="loc"></div>
+   <div id="shop"></div>
+  </div>
+ </section>
+ <section id="v-period" hidden>
   <h2 class="page-h">دورتي</h2>
   <p class="sub">سجّلي يوم بداية كل دورة، ويحسب التطبيق موعد الدورة القادمة والمرحلة التي أنتِ فيها. بياناتك خاصة بحسابك، ولا يراها أحد غيرك.</p>
   <div class="grid">
@@ -515,20 +533,9 @@ header::after{content:"";display:block;height:14px;background:url("data:image/sv
    <h3>عناية الأسبوع <small>مرة أو أكثر في الأسبوع</small></h3>
    <div class="wk" id="care-wk"></div>
   </div>
-  <div class="panel" style="margin-top:20px" id="shop-panel">
-   <h3 class="shop-h">قائمة مشترياتي <small id="shop-n"></small></h3>
-   <p class="note" style="margin-top:4px">ابدأ بالأساسي: الغسول والمرطب وواقي الشمس، ثم أضف منتجاً واحداً كل أسبوعين. الأسماء أمثلة مشهورة، والتوفر والأسعار تتغير، فتأكد في المتجر.</p>
-   <div class="loc"><h4>أماكن البيع في صلالة</h4><ul>
-<li><b>السعادة:</b> <a href="https://www.talabat.com/oman/grocery/699227/lulu-hypermarket-saada">لولو هايبرماركت السعادة</a> (قسم العناية الشخصية وصيدلية) و<a href="https://www.talabat.com/ar/oman/grocery/749512/noor-al-shifa-pharmacy-saada-south">صيدلية نور الشفاء، السعادة الجنوبية</a>. الاثنان يوصلان عبر طلبات.</li>
-<li><b>وسط صلالة:</b> صيدلية مسقط فرع صلالة، وصيدليات شارع ٢٣ يوليو، وصلالة جاردنز مول.</li>
-<li><b>طاقة:</b> المها هايبرماركت للأساسيات (غسول الجسم واللوشن والشامبو). منتجات الصيدلية مثل <bdi>CeraVe</bdi> أو <bdi>La Roche-Posay</bdi> اطلبيها من صيدلية السعادة عبر طلبات أو من نمشي.</li>
-</ul></div>
-   <div id="shop"></div>
-  </div>
   <div class="panel care" style="margin-top:20px">
-   <h3>اتجاهات العناية ٢٠٢٦ <small>ما يؤيده أطباء الجلدية</small></h3>
-   <div class="trends" id="trends"></div>
-   <h3 style="margin-top:18px">قواعد ذهبية</h3>
+   <h3>قواعد ذهبية</h3>
+   <p class="note" style="margin:4px 0 8px">صيحات العناية وقائمة المشتريات صارت في تبويب <a href="#news" style="color:var(--red)">جديد الاهتمامات</a>.</p>
    <ol class="rules"><li>منتج جديد واحد في كل مرة، وجرّبه على بقعة صغيرة يومين قبل استخدامه.</li><li>الترتيب من الأخف قواماً إلى الأثقل، وواقي الشمس آخر خطوة صباحاً.</li><li>لا تجمع الأحماض والريتينول في نفس الليلة.</li><li>النتائج تحتاج ٦ إلى ١٢ أسبوعاً من الالتزام.</li></ol>
    <p class="note">المصادر: <a href="https://health.clevelandclinic.org/skin-care-trends" style="color:var(--red)">Cleveland Clinic</a> · <a href="https://www.aol.com/articles/dermatologists-2026-skincare-trends-actually-120000808.html" style="color:var(--red)">اتجاهات أطباء الجلدية ٢٠٢٦</a> · <a href="https://www.netmeds.com/c/health-library/post/should-you-still-follow-skin-cycling-here-is-what-experts-say-in-2026" style="color:var(--red)">تدوير البشرة ٢٠٢٦</a></p>
    <p class="note">نصائح عامة للعناية اليومية. إذا كانت لديك بشرة حساسة أو حالة جلدية، اسأل طبيب الجلدية عن المنتجات المناسبة لك.</p>
@@ -699,6 +706,8 @@ const still=matchMedia('(prefers-reduced-motion: reduce)');
 function initFigs(root){root.querySelectorAll('svg.fig').forEach(s=>{const F=FIG[s.dataset.fig];{const k=F.fr.length>2?2:1;drawFig(s,{...F.fr[k],ab:'ABCD'[k]})}if(!still.matches)figIO.observe(s)})}
 function figLoop(now){figVis.forEach(s=>{if(s.isConnected)drawFig(s,poseAt(FIG[s.dataset.fig],now));else{figVis.delete(s);figIO.unobserve(s)}});requestAnimationFrame(figLoop)}
 requestAnimationFrame(figLoop);
+if(!/claude|claudeusercontent/.test(location.hostname))setTimeout(loadNews,0);
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-shopjump]');if(!a)return;e.preventDefault();const el=document.querySelector('[data-shop="'+a.dataset.shopjump+'"]');(el?.closest('.sitem')||$('shop-panel')).scrollIntoView({behavior:'smooth',block:'center'})});
 
 const PLAN={
  6:{t:'الصدر والذراعين الخلفية',p:'دفع',min:25,tools:['كرسي ثابت','حائط'],ex:[
@@ -756,13 +765,13 @@ const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const ar=n=>Number(n).toLocaleString('ar-EG');
 const num=v=>parseFloat(String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[^\d.]/g,''));
 
-const S={profile:null,logs:{},level:0,care:{},theme:'auto',quotes:{},shop:{ids:[]},ipl:{},jr:{m:{}},ph:{},period:{starts:[]}};
+const S={profile:null,logs:{},level:0,care:{},theme:'auto',quotes:{},shop:{ids:[]},ipl:{},jr:{m:{}},ph:{},period:{starts:[]},city:'salalah'};
 let db=null,uid=null,calMonth=today(),selDay=ymd(today());
 
 /* storage: db per person, localStorage fallback */
 const LS='yawmi-v1';
-function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.profile=v.profile||null;S.logs=v.logs||{};S.level=v.level|0;S.care=v.care||{};S.skin=v.skin||'normal';S.quotes=v.quotes||{};S.shop=v.shop||{ids:[]};S.ipl=v.ipl||{};S.jr=v.jr||{m:{}};S.ph=v.ph||{};S.period=v.period||{starts:[]}}}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({profile:S.profile,logs:S.logs,level:S.level,care:S.care,skin:S.skin,quotes:S.quotes,shop:S.shop,ipl:S.ipl,jr:S.jr,ph:S.ph,period:S.period}))}catch(e){}}
+function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.profile=v.profile||null;S.logs=v.logs||{};S.level=v.level|0;S.care=v.care||{};S.skin=v.skin||'normal';S.quotes=v.quotes||{};S.shop=v.shop||{ids:[]};S.ipl=v.ipl||{};S.jr=v.jr||{m:{}};S.ph=v.ph||{};S.period=v.period||{starts:[]};S.city=v.city||'salalah'}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({profile:S.profile,logs:S.logs,level:S.level,care:S.care,skin:S.skin,quotes:S.quotes,shop:S.shop,ipl:S.ipl,jr:S.jr,ph:S.ph,period:S.period,city:S.city}))}catch(e){}}
 async function save(key,val){
  lsSave();
  if(!db||!uid)return;
@@ -776,7 +785,7 @@ async function connect(){
   const snap=await d.collection('data/users/'+id).get();
   db=d;uid=id;
   const logs={},care={};let prof=null,lvl=null;
-  snap.docs.forEach(s=>{const k=s.id,v=s.data();if(k==='profile')prof=v;else if(k==='settings'){lvl=v.level;if(v.skin)S.skin=v.skin}else if(k==='quotes')S.quotes={...v};else if(k==='shop')S.shop={ids:[...(v.ids||[])]};else if(k==='ipl')S.ipl={...v};else if(k==='period')S.period={starts:[],...v};else if(k==='journey')S.jr={m:{},...v};else if(k.startsWith('photo-'))S.ph[k.slice(6)]=v;else if(k.startsWith('d-'))logs[k.slice(2)]=v;else if(k.startsWith('c-'))care[k.slice(2)]=v});
+  snap.docs.forEach(s=>{const k=s.id,v=s.data();if(k==='profile')prof=v;else if(k==='settings'){lvl=v.level;if(v.skin)S.skin=v.skin;if(v.city)S.city=v.city}else if(k==='quotes')S.quotes={...v};else if(k==='shop')S.shop={ids:[...(v.ids||[])]};else if(k==='ipl')S.ipl={...v};else if(k==='period')S.period={starts:[],...v};else if(k==='journey')S.jr={m:{},...v};else if(k.startsWith('photo-'))S.ph[k.slice(6)]=v;else if(k.startsWith('d-'))logs[k.slice(2)]=v;else if(k.startsWith('c-'))care[k.slice(2)]=v});
   if(snap.docs.length){S.logs=logs;S.care=care;S.profile=prof;if(lvl!=null)S.level=lvl|0;lsSave()}
   else if(!snap.metadata?.fromCache&&(Object.keys(S.logs).length||S.profile)){
    /* move this browser's earlier records into the account once */
@@ -876,7 +885,6 @@ function renderCare(){
   '<h3 style="margin-top:18px">الماء<small>الهدف ٨ أكواب</small></h3><div class="row" style="margin-top:8px"><button class="sec" data-water="-1" aria-label="أنقص كوباً">−</button><b class="big" id="water">'+ar(L.water||0)+'</b><span class="note" style="margin:0">من ٨</span><button class="pri" data-water="1">+ كوب</button></div><div class="bar"><i style="width:'+Math.min(100,(L.water||0)/8*100)+'%"></i></div></div>';
  $('care-wk').innerHTML=ORDER.map(i=>'<div class="'+(i===d?'td':'')+'"><b>'+DAYS[i]+'</b>'+(WEEKLY[i]||[]).map(x=>x[1]).join('، ')+'</div>').join('');
  $('cycle').innerHTML=CYCLE.map((c,i)=>'<div class="'+(i===cycleNight()?'td':'')+'"><b>الليلة '+ar(i+1)+'</b>'+c[0]+'</div>').join('');
- $('trends').innerHTML=TRENDS.map(t=>'<div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>').join('');
  const total=slots.reduce((n,s)=>n+s.it.length,0)+wk.length;
  $('care-n').textContent=ar(ids.length)+' / '+ar(total);$('care-now').textContent=now.t;
  const left=now.it.map((it,i)=>[now.id+i,...it]).filter(x=>!ids.includes(x[0]));
@@ -937,7 +945,7 @@ function applyTheme(t){S.theme=t;const r=document.documentElement;if(t==='auto')
 
 
 /* shopping list */
-const STORE={np:['نمشي (توصيل لصلالة)','https://www.namshi.com/oman-en/cerave/'],nl:['نمشي (توصيل لصلالة)','https://www.namshi.com/oman-en/la_roche_posay/'],mp:['صيدلية نور الشفاء، السعادة','https://www.talabat.com/ar/oman/grocery/749512/noor-al-shifa-pharmacy-saada-south'],ctb:['Care to Beauty (يشحن لعُمان)','https://www.caretobeauty.com/om/cerave-moisturizing-cream-dry-to-very-dry-skin-170g/'],hm:['لولو السعادة','https://www.talabat.com/oman/grocery/699227/lulu-hypermarket-saada']};
+const STORE={np:['نمشي (توصيل لكل عُمان)','https://www.namshi.com/oman-en/cerave/'],nl:['نمشي (توصيل لكل عُمان)','https://www.namshi.com/oman-en/la_roche_posay/'],mp:['صيدلية نور الشفاء، السعادة','https://www.talabat.com/ar/oman/grocery/749512/noor-al-shifa-pharmacy-saada-south'],ctb:['Care to Beauty (يشحن لعُمان)','https://www.caretobeauty.com/om/cerave-moisturizing-cream-dry-to-very-dry-skin-170g/'],hm:['لولو السعادة','https://www.talabat.com/oman/grocery/699227/lulu-hypermarket-saada']};
 const SHOP=[
  ['الوجه','f',[
   ['s1','pump','غسول لطيف',1,'جافة أو عادية: <bdi>CeraVe Hydrating Cleanser</bdi>. دهنية: <bdi>CeraVe Foaming Cleanser</bdi>. حساسة: <bdi>La Roche-Posay Toleriane</bdi>.',['np','mp']],
@@ -967,8 +975,28 @@ const ICON={
  jar:'<rect x="10" y="22" width="28" height="20" rx="6"/><rect x="11" y="15" width="26" height="8" rx="3" class="cp"/><rect x="15" y="28" width="18" height="8" rx="2" class="lb"/>',
  tube:'<path d="M15 8h18l-2 30H17Z"/><rect x="19" y="38" width="10" height="7" rx="2" class="cp"/><rect x="18" y="15" width="12" height="12" rx="2" class="lb"/>',
  stick:'<rect x="18" y="16" width="12" height="28" rx="4"/><rect x="18" y="6" width="12" height="11" rx="5" class="cp"/><rect x="20" y="25" width="8" height="10" rx="2" class="lb"/>'};
-function renderShop(){const got=S.shop.ids||[];let n=0,t=0;
- $('shop').innerHTML=SHOP.map(([g,ar_,items])=>'<div class="sgrp"><h4>'+g+'</h4>'+items.map(([id,ic,name,must,ex,st])=>{t++;const on=got.includes(id);if(on)n++;
+/*NEWS*/const NEWS={"updated": "2026-12-23", "next": "2027-01-23", "trends": [{"id": "t-azel", "a": "2026-12-23", "t": "حمض الأزيليك", "d": "نجم الموسم: لطيف ويعالج الاحمرار والحبوب والبقع وعدم توحد اللون، ويمكن جمعه مع الريتينول وفيتامين C.", "try": "The Ordinary Azelaic Acid 10%", "shop": "n1", "s": [0, 2]}, {"id": "t-pep", "a": "2026-12-23", "t": "الببتيدات المتقدمة", "d": "الاهتمام انتقل إلى ببتيدات مثبتة سريرياً للخطوط الدقيقة، مثل ببتيدات النحاس، بدل الببتيدات المرطبة فقط.", "try": "The Ordinary Multi-Peptide + Copper Peptides 1%", "shop": "n2", "s": [1, 2]}, {"id": "t-regen", "a": "2026-12-23", "t": "مكونات التجديد: PDRN والإكتوين", "d": "مكونات حيوية انتقلت من العيادات إلى البيت لدعم ترميم البشرة. الأدلة ما زالت في بدايتها، فلا تستبدلي بها الأساسيات.", "try": "سيروم فيه إكتوين أو PDRN من صيدلية موثوقة", "shop": "n3", "s": [1, 2]}, {"id": "t-body", "a": "2026-12-23", "t": "الجسم يعامل مثل الوجه", "d": "مكونات الوجه صارت في منتجات الجسم: حمض الساليسيليك والجليكوليك لحبوب الظهر والجلد الخشن، وريتينول للجسم.", "try": "CeraVe SA Smoothing Cream", "shop": "n4", "s": [1, 2]}, {"id": "t-scalp", "a": "2026-12-23", "t": "فروة الرأس روتين مستقل", "d": "سيرومات للفروة بالنياسيناميد والببتيدات، وواقي شمس لمفرق الشعر، لأن الفروة جلد مثل الوجه.", "try": "The Ordinary Multi-Peptide Serum for Hair Density", "shop": "n5", "s": [1, 2]}, {"id": "t-multi", "a": "2026-12-23", "t": "بساطة ومنتجات متعددة المهام", "d": "خطوات أقل ومنتجات تؤدي أكثر من مهمة، مثل واقي شمس مرطب أو ملون يغني عن الكريم الأساس.", "try": "واقي شمس ملون SPF 50", "shop": "n6", "s": [1, 2]}, {"id": "t-support", "a": "2026-12-23", "t": "مادة فعالة + دعم الحاجز", "d": "كل مادة قوية (ريتينول أو أحماض) تُرافقها مرطبات مهدئة بالسيراميد، لتحصلي على النتيجة بدون تهيج.", "try": "مرطب بالسيراميد بعد الريتينول", "shop": "", "s": [2]}, {"id": "t-mood", "a": "2026-12-23", "t": "العناية والمزاج", "d": "منتجات بروائح وقوام يهدئ التوتر، لأن التوتر ينعكس على البشرة. اجعلي روتين المساء لحظة استرخاء.", "try": "", "shop": "", "s": [0]}], "src": [["Stylist: صيحات ٢٠٢٧", "https://www.stylist.co.uk/beauty/skincare/skincare-trends-2027/1135943"], ["Country & Town House", "https://www.countryandtownhouse.com/style/health-and-beauty/skincare-trends-2027/"], ["Express Gazette: توقعات أطباء الجلدية", "https://www.express-gazette.com/health/skincare-trends-for-2027-experts-predict-minimalism-advanced-uv-filters-and-targeted-treatments-274620"]], "shop": [["n1", "dropper", "حمض الأزيليك ١٠٪", 0, "<bdi>The Ordinary Azelaic Acid 10%</bdi>، أو <bdi>Paula’s Choice 10% Azelaic Acid Booster</bdi>. طبقة رقيقة مساءً.", ["ctb", "mp"]], ["n2", "dropper", "سيروم ببتيدات", 0, "<bdi>The Ordinary Multi-Peptide + Copper Peptides 1%</bdi>. صباحاً أو مساءً قبل المرطب.", ["ctb"]], ["n3", "dropper", "سيروم بالإكتوين أو PDRN", 0, "اختياري. ابحثي عن سيروم مهدئ فيه إكتوين، أو سيروم PDRN كوري من متجر موثوق.", ["ctb", "np"]], ["n4", "jar", "كريم جسم بحمض الساليسيليك", 0, "<bdi>CeraVe SA Smoothing Cream</bdi> للجلد الخشن وحبوب الظهر. مرتين إلى ثلاث في الأسبوع.", ["np", "mp"]], ["n5", "dropper", "سيروم لفروة الرأس", 0, "<bdi>The Ordinary Multi-Peptide Serum for Hair Density</bdi>. قطرات على الفروة مساءً.", ["ctb"]], ["n6", "tube", "واقي شمس ملون SPF 50", 0, "<bdi>La Roche-Posay Anthelios</bdi> الملون، يغني عن الكريم الأساس في الأيام العادية.", ["nl", "mp"]]]};/*END NEWS*/
+function newsShopGroup(){return['جديد هذا الشهر','f',NEWS.shop||[]]}
+function renderNews(){if(!$('ntr'))return;const up=parse(NEWS.updated),nx=NEWS.next?parse(NEWS.next):null;
+ $('news-sub').textContent='آخر تحديث: '+fmtD(up)+(nx?' · التحديث القادم مع الراتب: '+fmtD(nx):'')+'. أختار لك كل شهر الصيحات المفيدة فعلاً، ومنتجاً أو اثنين يستحقان الشراء.';
+ $('ntr').innerHTML=(NEWS.trends||[]).map(t=>{const nw=dd(today(),parse(t.a))<=31;return '<div class="nt"><b>'+esc(t.t)+(nw?'<i class="nw">جديد</i>':'')+'</b><span>'+esc(t.d)+'</span>'+(t.try?'<small>جرّبي: <bdi>'+esc(t.try)+'</bdi>'+(t.shop?' · <a href="#news" data-shopjump="'+esc(t.shop)+'">في قائمتي</a>':'')+'</small>':'')+'</div>'}).join('');
+ $('news-src').innerHTML='المصادر: '+(NEWS.src||[]).filter(x=>/^https:\/\//.test(x[1])).map(x=>'<a href="'+esc(x[1])+'" style="color:var(--red)">'+esc(x[0])+'</a>').join(' · ')}
+async function loadNews(){try{const r=await fetch('news.json',{cache:'no-cache'});if(!r.ok)return;const v=await r.json();if(v&&v.updated&&v.updated>=NEWS.updated){Object.assign(NEWS,v);renderNews();renderShop()}}catch(e){}}
+const TL='https://www.talabat.com/ar/oman';const ONLINE='<li><b>توصيل لكل عُمان:</b> <a href="https://www.namshi.com/oman-en/">نمشي</a> و<a href="https://www.caretobeauty.com/om/">Care to Beauty</a> للعناية والصيدلية، و<a href="https://www.talabat.com/ar/oman">طلبات</a> للصيدليات والهايبرماركت القريبة منك.</li>';
+const CITIES={
+ salalah:{n:'صلالة وطاقة',mp:['صيدلية نور الشفاء، السعادة','https://www.talabat.com/ar/oman/grocery/749512/noor-al-shifa-pharmacy-saada-south'],hm:['لولو السعادة','https://www.talabat.com/oman/grocery/699227/lulu-hypermarket-saada'],loc:'<li><b>السعادة:</b> <a href="https://www.talabat.com/oman/grocery/699227/lulu-hypermarket-saada">لولو هايبرماركت السعادة</a> (قسم العناية الشخصية وصيدلية) و<a href="https://www.talabat.com/ar/oman/grocery/749512/noor-al-shifa-pharmacy-saada-south">صيدلية نور الشفاء، السعادة الجنوبية</a>. الاثنان يوصلان عبر طلبات.</li><li><b>وسط صلالة:</b> صيدلية مسقط فرع صلالة، وصيدليات شارع ٢٣ يوليو، وصلالة جاردنز مول.</li><li><b>طاقة:</b> المها هايبرماركت للأساسيات (غسول الجسم واللوشن والشامبو). منتجات الصيدلية مثل <bdi>CeraVe</bdi> أو <bdi>La Roche-Posay</bdi> اطلبيها من صيدلية السعادة عبر طلبات أو من نمشي.</li>'},
+ muscat:{n:'مسقط',mp:['صيدلية مسقط أو صيدلية الحشار',''],hm:['لولو (القرم، الخوض، العامرات...)',''],loc:'<li><b>هايبرماركت:</b> فروع لولو في القرم والحيل والأنصب والعامرات وغيرها، فيها أقسام عناية وصيدليات.</li><li><b>صيدليات:</b> صيدلية مسقط وصيدلية الحشار ودلتا، ولها فروع كثيرة، ومنها صيدلية مسقط في سيتي سنتر القرم.</li><li><b>مولات:</b> مول عُمان وسيتي سنتر مسقط والقرم فيها محلات تجميل وعطور.</li>'},
+ sohar:{n:'صحار',mp:['صيدلية مسقط، فرع صحار',''],hm:['لولو صحار',''],loc:'<li><b>هايبرماركت:</b> لولو هايبرماركت صحار، فيه قسم عناية شخصية.</li><li><b>صيدليات:</b> فروع صيدلية مسقط والصيدليات الكبيرة في صحار، والتوصيل عبر طلبات.</li>'},
+ nizwa:{n:'نزوى',mp:['صيدلية في نزوى عبر طلبات',TL],hm:['لولو نزوى',''],loc:'<li><b>هايبرماركت:</b> لولو نزوى للأساسيات ومنتجات العناية.</li><li><b>صيدليات:</b> صيدليات نزوى الكبيرة، واطلبي عبر طلبات ما لا تجدينه.</li>'},
+ sur:{n:'صور',mp:['صيدلية في صور عبر طلبات',TL],hm:['لولو صور',''],loc:'<li><b>هايبرماركت:</b> لولو هايبرماركت صور.</li><li><b>صيدليات:</b> صيدليات صور، والتوصيل عبر طلبات.</li>'},
+ ibri:{n:'عبري',mp:['صيدلية مسقط، فرع عبري',''],hm:['هايبرماركت في عبري',''],loc:'<li><b>صيدليات:</b> صيدلية مسقط فرع عبري وصيدليات المدينة.</li><li><b>هايبرماركت:</b> الهايبرماركت المحلية للأساسيات، وباقي المنتجات بالتوصيل.</li>'},
+ other:{n:'مدينة أخرى',mp:['صيدلية قريبة عبر طلبات',TL],hm:['هايبرماركت قريب عبر طلبات',TL],loc:'<li>لا أعرف متاجر مؤكدة في مدينتك بعد، فهذه طرق توصيل تصل لكل عُمان. أخبريني بمدينتك وأضيف متاجرها.</li>'}};
+function cityOf(){const c=Object.assign({},CITIES,NEWS.cities||{});return c[S.city]?c:(S.city='salalah',c)}
+function renderCity(){const c=cityOf(),k=S.city,x=c[k];STORE.mp=x.mp;STORE.hm=x.hm;
+ const sel=$('city');if(sel){sel.innerHTML=Object.entries(c).map(([id,v])=>'<option value="'+id+'"'+(id===k?' selected':'')+'>'+v.n+'</option>').join('')}
+ const l=$('loc');if(l)l.innerHTML='<h4>أماكن البيع في '+x.n+'</h4><ul>'+x.loc+ONLINE+'</ul><p class="note" style="margin:6px 0 0">الفروع والتوفر تتغير، فتأكدي قبل المشوار.</p>'}
+function renderShop(){renderCity();const got=S.shop.ids||[];let n=0,t=0;
+ $('shop').innerHTML=[newsShopGroup(),...SHOP].filter(g=>g[2].length).map(([g,ar_,items])=>'<div class="sgrp"><h4>'+g+'</h4>'+items.map(([id,ic,name,must,ex,st])=>{t++;const on=got.includes(id);if(on)n++;
   return '<div class="sitem'+(on?' got':'')+'"><svg viewBox="0 0 48 48" class="pic '+AREA[ar_][1]+'" aria-hidden="true">'+ICON[ic]+'</svg><div><b>'+name+(must?'<i class="must">أساسي</i>':'')+'</b><span>'+ex+'</span><p class="where">من أين: '+st.map(k=>STORE[k][1]?'<a href="'+STORE[k][1]+'">'+STORE[k][0]+'</a>':STORE[k][0]).join(' · ')+'</p></div><label class="buy"><input type="checkbox" data-shop="'+id+'"'+(on?' checked':'')+'>اشتريته</label></div>'}).join('')+'</div>').join('');
  $('shop-n').textContent=ar(n)+' / '+ar(t)}
 
@@ -1120,7 +1148,7 @@ function renderGoal(){renderJourney();
 }
 
 function renderStats(){const g=goalInfo(),pc=Math.round(g.frac*100);$('m-fill').style.width=pc+'%';$('m-dot').style.insetInlineStart='calc('+pc+'% - 7px)';{const n=jrDay();$('m-cap').textContent=(n<=30?'يوم '+ar(Math.max(1,n))+' من ٣٠ · ':'')+ar(g.done)+' من '+ar(g.target)+' تمرين'+(jrDue()&&n>1?' · قِيسي':'')}$('path-cap').textContent='أنجزت '+ar(g.done)+' من '+ar(g.target)+' تمريناً'+(g.done<g.target?'، وكل تمرين تنهيه يقدّمك خطوة على المسار.':'. وصلت إلى العلم!');$('s-streak').textContent=ar(streak());$('s-total').textContent=ar(g.total);$('s-pct').textContent=ar(Math.round(g.frac*100))+'٪'}
-function renderAll(){renderPeriod();renderToday();renderCal();renderWeek();renderGoal();renderStats();renderCare();renderQuote();renderShop();initFigs(document)}
+function renderAll(){renderNews();renderPeriod();renderToday();renderCal();renderWeek();renderGoal();renderStats();renderCare();renderQuote();renderShop();initFigs(document)}
 
 
 let curIdx=0;
@@ -1199,7 +1227,7 @@ $('q-cancel').onclick=()=>{$('q-form').hidden=true;$('qline').hidden=false};
 $('q-form').addEventListener('submit',e=>{e.preventDefault();const v=$('q-in').value.trim();setQuote(v?{t:v}:null);$('q-form').hidden=true;$('qline').hidden=false});
 
 /* views */
-const VIEWS=['today','calendar','plan','goal','care','period'];
+const VIEWS=['today','calendar','plan','goal','care','news','period'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
  VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v));
@@ -1219,8 +1247,9 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.care){const L={...careLog()},s=new Set(L.ids||[]);t.checked?s.add(t.dataset.care):s.delete(t.dataset.care);L.ids=[...s];setCare(L);return}
  if(t.dataset.k){const k=t.dataset.k,i=+t.dataset.i,log={...(S.logs[k]||{})},ex=new Set(log.ex||[]);t.checked?ex.add(i):ex.delete(i);log.ex=[...ex];
   const all=planFor(parse(k)).ex.length===log.ex.length,was=!!log.done;if(all)log.done=true;setLog(k,log);if(all&&!was)celebrate()}
- if(t.id==='skin'){S.skin=t.value;save('settings',{level:S.level,skin:S.skin});lsSave();renderCare()}
- if(t.id==='level'){S.level=+t.value;save('settings',{level:S.level,skin:S.skin});renderAll()}});
+ if(t.id==='city'){S.city=t.value;save('settings',{level:S.level,skin:S.skin,city:S.city});renderShop();return}
+ if(t.id==='skin'){S.skin=t.value;save('settings',{level:S.level,skin:S.skin,city:S.city});lsSave();renderCare()}
+ if(t.id==='level'){S.level=+t.value;save('settings',{level:S.level,skin:S.skin,city:S.city});renderAll()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.finish){const k=b.dataset.finish;setLog(k,{...(S.logs[k]||{}),done:true,ex:planFor(parse(k)).ex.map((_,i)=>i)});if(b.closest('#car'))runSi=null;celebrate()}
  if(b.dataset.undo){const k=b.dataset.undo;setLog(k,{ex:[]})}
