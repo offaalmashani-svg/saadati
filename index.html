@@ -242,7 +242,7 @@ header h1{display:flex;align-items:center;gap:10px}
 .sh-in{background:var(--bg);width:100%;max-width:560px;max-height:78vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px))}
 .sh-h{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--bg);padding:4px 0 8px}
 .sh-h h3{font-size:18px}
-.allb{width:100%;margin:6px 0 4px}
+.self-h{display:flex;justify-content:space-between;align-items:center;gap:8px}#self-n{color:var(--sub,#888);font-size:14px}.self .bar{margin:10px 0 6px}.self .bar i{background:var(--rose)}.self-l{list-style:none;margin:0;padding:0}.self-l li{border-top:1px solid var(--line)}.self-l li:first-child{border-top:0}.self-l label{margin:0;min-height:0;display:flex;align-items:center;gap:12px;padding:11px 2px;font-size:16px;cursor:pointer}.self-l input{width:22px;height:22px;accent-color:var(--rose);flex:none}.self-l .on span{text-decoration:line-through;opacity:.55}.allb{width:100%;margin:6px 0 4px}
 .city{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600;color:var(--red)}.city select{flex:1;max-width:220px}.wg-s{margin:6px 0 10px;padding-inline-start:20px;line-height:1.8;font-size:14px}.wg-s a{color:var(--red)}#wg .row{flex-wrap:wrap;gap:8px}.loc{background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:14px;padding:10px 14px;margin:10px 0 6px}.loc h4{margin:0 0 4px;font-size:15px;color:var(--red)}.loc ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.7}.loc a{color:var(--red)}
 .jr{margin-bottom:20px}.jr h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0}.jr h3 small{font-size:12.5px;color:var(--mute);font-weight:400}.jr-s{white-space:nowrap}.jr-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}.jr-h small{color:var(--red);font-weight:600}.jr-h .page-h{margin:0}.jr-s{display:flex;align-items:center;gap:8px;margin:0;font-size:14px}.jr .bar{margin:10px 0 4px}.jr-g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:12px}.jr-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:8px}.jr-f label{margin:0;font-size:13.5px}.jr-f button{grid-column:1/-1}.jt{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.jt th,.jt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}.jt th:first-child,.jt td:first-child{text-align:start}.jt .dn{color:#3f8a64;font-weight:600}.jt .up{color:#b9643d;font-weight:600}.jr-ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.ph{aspect-ratio:3/4;border:1.5px dashed var(--line);border-radius:14px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;background:var(--card2,transparent) center/cover no-repeat;margin:0;overflow:hidden}.ph span{background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 10px;border-radius:10px;margin:8px;font-size:13px}
 .ipl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.ia{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}.ia.due{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,transparent)}.ia b{display:flex;justify-content:space-between;align-items:center}.ia span{font-size:14px}.ia small{color:var(--mute);font-size:12.5px}.ia .row{margin-top:6px;gap:6px}.ia .row button{min-height:36px;padding:4px 12px;font-size:13.5px}.ie{display:flex;flex-direction:column;gap:6px;margin-top:4px}.ie .row{margin:0}.ia.em{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px}.ia.em .if{margin:0}.if{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:14px}.if input{flex:1}.ipips{display:inline-flex;gap:3px;align-items:center}.ipips i{width:16px;height:6px;border-radius:3px;background:var(--line)}.ipips i.on{background:var(--red)}.ipips em{font-style:normal;font-size:12px;color:var(--red)}.ialert{border-radius:14px;padding:10px 14px;margin:0 0 14px;background:color-mix(in srgb,var(--sun) 18%,transparent);border:1px solid var(--sun);display:flex;flex-direction:column}.ialert span{font-size:14px}.tn.ipl{color:var(--ink)}.tn.ipl b{color:#b9643d}.tn.ipl a{color:var(--red)}
@@ -514,6 +514,12 @@ header::after{content:"";display:block;height:14px;background:url("data:image/sv
    <p class="note" style="margin:0;max-width:52ch">نختار لك نوع الغسول والمرطب المناسب. كل خطوة فيها «التفاصيل» تشرح السبب والمكوّن.</p></div>
   <div class="ialert" id="ipl-alert" hidden></div>
   <div class="care-grid care" id="care-list"></div>
+  <div class="panel self" style="margin-top:20px" id="self">
+   <div class="self-h"><h3 class="ruq" style="font-size:26px;color:var(--rose);margin:0">أسبوع لنفسي 🌷</h3><span id="self-n"></span></div>
+   <div class="bar"><i id="self-bar"></i></div>
+   <ul class="self-l" id="self-l"></ul>
+   <p class="note" id="self-note"></p>
+  </div>
   <div class="panel care" style="margin-top:20px" id="mk-panel">
    <h3 class="ruq" style="font-size:26px;color:var(--rose)">الميكب والكشخة <small style="font-family:'IBM Plex Sans Arabic';font-size:13px">بعد روتين الصباح وواقي الشمس</small></h3>
    <div class="mk-tabs" role="group" aria-label="نوع الإطلالة"><button data-mk="d" aria-pressed="true">يومي سريع</button><button data-mk="o" aria-pressed="false">مناسبة وسهرة</button></div>
@@ -778,13 +784,13 @@ const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const ar=n=>Number(n).toLocaleString('ar-EG');
 const num=v=>parseFloat(String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[^\d.]/g,''));
 
-const S={profile:null,logs:{},level:0,care:{},theme:'auto',quotes:{},shop:{ids:[]},ipl:{},jr:{m:{}},ph:{},period:{starts:[]},city:'salalah'};
+const S={profile:null,logs:{},level:0,care:{},theme:'auto',quotes:{},shop:{ids:[]},ipl:{},jr:{m:{}},ph:{},period:{starts:[]},city:'salalah',self:{wk:'',ids:[]}};
 let db=null,uid=null,calMonth=today(),selDay=ymd(today());
 
 /* storage: db per person, localStorage fallback */
 const LS='yawmi-v1';
-function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.profile=v.profile||null;S.logs=v.logs||{};S.level=v.level|0;S.care=v.care||{};S.skin=v.skin||'normal';S.quotes=v.quotes||{};S.shop=v.shop||{ids:[]};S.ipl=v.ipl||{};S.jr=v.jr||{m:{}};S.ph=v.ph||{};S.period=v.period||{starts:[]};S.city=v.city||'salalah'}}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({profile:S.profile,logs:S.logs,level:S.level,care:S.care,skin:S.skin,quotes:S.quotes,shop:S.shop,ipl:S.ipl,jr:S.jr,ph:S.ph,period:S.period,city:S.city}))}catch(e){}}
+function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){S.profile=v.profile||null;S.logs=v.logs||{};S.level=v.level|0;S.care=v.care||{};S.skin=v.skin||'normal';S.quotes=v.quotes||{};S.shop=v.shop||{ids:[]};S.ipl=v.ipl||{};S.jr=v.jr||{m:{}};S.ph=v.ph||{};S.period=v.period||{starts:[]};S.city=v.city||'salalah';S.self=v.self||{wk:'',ids:[]}}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({profile:S.profile,logs:S.logs,level:S.level,care:S.care,skin:S.skin,quotes:S.quotes,shop:S.shop,ipl:S.ipl,jr:S.jr,ph:S.ph,period:S.period,city:S.city,self:S.self}))}catch(e){}}
 async function save(key,val){
  lsSave();
  if(!db||!uid)return;
@@ -798,11 +804,11 @@ async function connect(){
   const snap=await d.collection('data/users/'+id).get();
   db=d;uid=id;
   const logs={},care={};let prof=null,lvl=null;
-  snap.docs.forEach(s=>{const k=s.id,v=s.data();if(k==='profile')prof=v;else if(k==='settings'){lvl=v.level;if(v.skin)S.skin=v.skin;if(v.city)S.city=v.city}else if(k==='quotes')S.quotes={...v};else if(k==='shop')S.shop={ids:[...(v.ids||[])]};else if(k==='ipl')S.ipl={...v};else if(k==='period')S.period={starts:[],...v};else if(k==='journey')S.jr={m:{},...v};else if(k.startsWith('photo-'))S.ph[k.slice(6)]=v;else if(k.startsWith('d-'))logs[k.slice(2)]=v;else if(k.startsWith('c-'))care[k.slice(2)]=v});
+  snap.docs.forEach(s=>{const k=s.id,v=s.data();if(k==='profile')prof=v;else if(k==='settings'){lvl=v.level;if(v.skin)S.skin=v.skin;if(v.city)S.city=v.city}else if(k==='quotes')S.quotes={...v};else if(k==='shop')S.shop={ids:[...(v.ids||[])]};else if(k==='ipl')S.ipl={...v};else if(k==='period')S.period={starts:[],...v};else if(k==='self')S.self={wk:'',ids:[],...v};else if(k==='journey')S.jr={m:{},...v};else if(k.startsWith('photo-'))S.ph[k.slice(6)]=v;else if(k.startsWith('d-'))logs[k.slice(2)]=v;else if(k.startsWith('c-'))care[k.slice(2)]=v});
   if(snap.docs.length){S.logs=logs;S.care=care;S.profile=prof;if(lvl!=null)S.level=lvl|0;lsSave()}
   else if(!snap.metadata?.fromCache&&(Object.keys(S.logs).length||S.profile)){
    /* move this browser's earlier records into the account once */
-   for(const[k,v]of Object.entries(S.logs))await save('d-'+k,v);for(const[k,v]of Object.entries(S.care))await save('c-'+k,v);if(Object.keys(S.quotes).length)await save('quotes',S.quotes);if((S.shop.ids||[]).length)await save('shop',S.shop);if(Object.keys(S.ipl).length)await save('ipl',S.ipl);if(S.jr.start)await save('journey',S.jr);if((S.period.starts||[]).length)await save('period',S.period);
+   for(const[k,v]of Object.entries(S.logs))await save('d-'+k,v);for(const[k,v]of Object.entries(S.care))await save('c-'+k,v);if(Object.keys(S.quotes).length)await save('quotes',S.quotes);if((S.shop.ids||[]).length)await save('shop',S.shop);if(Object.keys(S.ipl).length)await save('ipl',S.ipl);if(S.jr.start)await save('journey',S.jr);if((S.period.starts||[]).length)await save('period',S.period);if((S.self.ids||[]).length)await save('self',S.self);
    if(S.profile)await save('profile',S.profile);
   }
   renderAll();
@@ -890,7 +896,14 @@ const careKey=()=>ymd(today());
 const careLog=()=>S.care[careKey()]||{ids:[],water:0};
 function slotNow(){const h=new Date().getHours(),hh=h<5?h+24:h,c=careSlots();return c.find(s=>hh>=s.from&&hh<s.to)||c[0]}
 function careLi(id,ar_,name,hint,more,ids,cmp){if(cmp){hint='';more=''}const on=ids.includes(id);return '<li class="'+(on?'done':'')+'"><input type="checkbox" data-care="'+id+'" id="cr-'+id+'"'+(on?' checked':'')+'><div><label for="cr-'+id+'" style="margin:0;font-weight:400"><b>'+name+'</b>'+(ar_==='m'?'':'<i class="area '+AREA[ar_][1]+'">'+AREA[ar_][0]+'</i>')+(hint?'<span>'+hint+'</span>':'')+'</label>'+(more?'<details><summary>التفاصيل</summary><p>'+more+'</p></details>':'')+'</div></li>'}
-function renderCare(){
+const SELF=[['s1','الاهتمام ببشرتي وشعري'],['s2','شراء شيء جميل لنفسي ضمن ميزانيتي'],['s3','مشاهدة فيلم دون الشعور بالذنب'],['s4','الخروج للمشي وتغيير الأجواء'],['s5','التواصل مع صديقة أحبها'],['s6','ممارسة هواية جديدة'],['s7','قضاء وقت ممتع دون التفكير في شيء']];
+function selfWeek(){const d=today();return ymd(addDays(d,-((d.getDay()+1)%7)))}
+function selfIds(){return S.self&&S.self.wk===selfWeek()?(S.self.ids||[]):[]}
+function renderSelf(){const l=$('self-l');if(!l)return;const ids=selfIds(),n=SELF.filter(([id])=>ids.includes(id)).length;
+ l.innerHTML=SELF.map(([id,t])=>'<li><label class="'+(ids.includes(id)?'on':'')+'"><input type="checkbox" data-self="'+id+'"'+(ids.includes(id)?' checked':'')+'><span>'+t+'</span></label></li>').join('');
+ $('self-n').textContent=ar(n)+' من '+ar(SELF.length);$('self-bar').style.width=(n/SELF.length*100)+'%';
+ const end=addDays(parse(selfWeek()),6);$('self-note').textContent=n===SELF.length?'أسبوع كامل لنفسك، تستاهلين 🌸':'تبدأ القائمة من جديد كل سبت. هذا الأسبوع حتى الجمعة '+ar(end.getDate())+' '+MONTHS[end.getMonth()]+'.'}
+function renderCare(){renderSelf();
  const L=careLog(),ids=L.ids||[],slots=careSlots(),now=slotNow(),d=today().getDay(),wk=weekly(d);
  $('skin').value=S.skin||'normal';
  $('care-list').innerHTML=slots.map(s=>{const done=s.it.every((x,k)=>ids.includes(s.id+k));return '<div class="panel'+(s.id===now.id?' now':'')+'"><h3>'+s.t+'<small>'+s.w+'</small></h3><button class="'+(done?'sec':'pri')+' allb" data-fin="'+s.id+'">'+(done?'أنهيته ✓ · إلغاء':'أنهيت '+s.t+' كله')+'</button><ol>'+s.it.map((it,i)=>careLi(s.id+i,it[0],it[1],it[2],it[3],ids)).join('')+'</ol></div>'}).join('')+
@@ -1265,6 +1278,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.care){const L={...careLog()},s=new Set(L.ids||[]);t.checked?s.add(t.dataset.care):s.delete(t.dataset.care);L.ids=[...s];setCare(L);return}
  if(t.dataset.k){const k=t.dataset.k,i=+t.dataset.i,log={...(S.logs[k]||{})},ex=new Set(log.ex||[]);t.checked?ex.add(i):ex.delete(i);log.ex=[...ex];
   const all=planFor(parse(k)).ex.length===log.ex.length,was=!!log.done;if(all)log.done=true;setLog(k,log);if(all&&!was)celebrate()}
+ if(t.dataset.self){const ids=new Set(selfIds());t.checked?ids.add(t.dataset.self):ids.delete(t.dataset.self);S.self={wk:selfWeek(),ids:[...ids]};save('self',S.self);renderSelf();if(t.checked&&ids.size===SELF.length)celebrate();return}
  if(t.id==='city'){S.city=t.value;save('settings',{level:S.level,skin:S.skin,city:S.city});renderShop();return}
  if(t.id==='skin'){S.skin=t.value;save('settings',{level:S.level,skin:S.skin,city:S.city});lsSave();renderCare()}
  if(t.id==='level'){S.level=+t.value;save('settings',{level:S.level,skin:S.skin,city:S.city});renderAll()}});
