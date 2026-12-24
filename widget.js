@@ -6,7 +6,7 @@ const fm = FileManager.local();
 const file = fm.joinPath(fm.documentsDirectory(), "saadati.json");
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 
-// ١) فتحه من زر التطبيق: يحفظ تقدم اليوم على الجوال فقط
+// ١) فتحه من زر التطبيق: يحفظ بيانات اليوم والأيام القادمة على الجوال فقط
 if (args.queryParameters && args.queryParameters.data) {
   try {
     fm.writeString(file, args.queryParameters.data);
@@ -20,38 +20,43 @@ if (args.queryParameters && args.queryParameters.data) {
   return;
 }
 
-// ٢) رسم الويدجت: الخطوة التالية فقط
+// ٢) رسم الويدجت: مرتبط باليوم
 const now = new Date(), today = ymd(now);
-let s = null;
-try { if (fm.fileExists(file)) { const v = JSON.parse(fm.readString(file)); if (v.d === today) s = v; } } catch (e) {}
-const rest = PLAN[now.getDay()] === "راحة";
-const nx = s ? s.nx : (rest ? "يوم راحة 🌙" : "الإحماء · ٥ دقائق");
-const imp = s ? s.imp : "";
-const me = s ? s.me : "";
+let v = null;
+try { if (fm.fileExists(file)) v = JSON.parse(fm.readString(file)); } catch (e) {}
+let nx, imp = "", tn = "", me = "", go = 1;
+if (v && v.d === today) { nx = v.nx; imp = v.imp; tn = v.tn; me = v.me || ""; go = v.go; }
+else {
+  const f = v && v.days && v.days[today];
+  const rest = f ? f.rest : PLAN[now.getDay()] === "راحة";
+  nx = rest ? "يوم راحة 🌙" : "الإحماء ٥:٠٠"; go = rest ? 0 : 1;
+  if (f) { imp = f.imp; tn = f.tn; }
+}
 
 const w = new ListWidget();
-w.url = APP;
+w.url = go ? APP + "?go=1" : APP;
 w.refreshAfterDate = new Date(Date.now() + 30 * 60 * 1000);
 const fam = config.widgetFamily || "accessoryRectangular";
-const line = (t, f) => { const x = w.addText(t); x.font = f; x.lineLimit = 1; x.minimumScaleFactor = 0.75; return x; };
+const line = (t, f) => { const x = w.addText(t); x.font = f; x.lineLimit = 1; x.minimumScaleFactor = 0.7; return x; };
+const first = nx + (go ? "  ▶ ابدئي" : "");
 if (fam === "accessoryInline") {
-  w.addText("🌸 " + nx);
+  w.addText("🌸 " + first);
 } else if (fam === "accessoryCircular") {
   w.addAccessoryWidgetBackground = true;
-  const t = w.addText(nx.includes("✓") ? "✓" : "🌸"); t.font = Font.boldSystemFont(18); t.centerAlignText();
+  const t = w.addText(go ? "▶" : "✓"); t.font = Font.boldSystemFont(20); t.centerAlignText();
 } else if (fam.startsWith("accessory")) {
-  line("💪 " + nx, Font.boldSystemFont(13));
-  if (imp) line("✨ " + imp, Font.systemFont(12));
-  if (me) line("🌷 " + me, Font.systemFont(12));
+  line(first, Font.boldSystemFont(13));
+  if (imp) line(imp, Font.systemFont(12));
+  if (tn) line("الليلة: " + tn, Font.systemFont(12));
 } else {
   w.backgroundColor = new Color("#fff8f9");
   const t0 = line("سعادتي", Font.boldSystemFont(15)); t0.textColor = new Color("#d9467f");
   w.addSpacer(4);
-  if (s && s.st) { const t = line(s.st, Font.systemFont(11)); t.textColor = new Color("#8a8fa8"); }
-  const t1 = line(nx, Font.boldSystemFont(14)); t1.textColor = new Color("#2c2f4a");
-  w.addSpacer(6);
-  if (imp) { const t = line("✨ " + imp, Font.systemFont(12)); t.textColor = new Color("#3f5b8f"); }
-  if (me) { const t = line("🌷 " + me, Font.systemFont(12)); t.textColor = new Color("#3f5b8f"); }
+  const t1 = line(first, Font.boldSystemFont(14)); t1.textColor = new Color("#2c2f4a");
+  w.addSpacer(4);
+  if (imp) { const t = line(imp, Font.systemFont(12)); t.textColor = new Color("#3f5b8f"); }
+  if (tn) { const t = line("الليلة: " + tn, Font.systemFont(12)); t.textColor = new Color("#3f5b8f"); }
+  if (me && fam !== "small") { const t = line("🌷 " + me, Font.systemFont(12)); t.textColor = new Color("#3f5b8f"); }
   w.addSpacer();
 }
 if (config.runsInWidget) Script.setWidget(w); else await w.presentSmall();
