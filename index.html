@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سعادتي</title>
 <meta name="claude:search" content="سعادتي: تطبيق تمارين منزلية باللغة العربية مع إحماء ومؤقت لكل تمرين ورسوم متحركة، تمارين اليوم بطاقات بالسحب، قسم عناية ذاتية للوجه والجسم والشعر، وجدول أسبوعي يغطي كل أجزاء الجسم بأدوات بسيطة من البيت. يسجّل المستخدم تمارين اليوم في تقويم شهري، ويحدد هدفاً ويتابع تقدمه على مسار مرسوم، مع عبارات تحفيزية ومؤقت راحة. يشبه مخطط لياقة أو متتبع عادات رياضي.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#fff8f9"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سعادتي">
@@ -373,6 +373,13 @@ header::after{content:"";display:block;height:14px;background:url("data:image/sv
 .fig .bra{stroke:var(--top)}.fig .arw{stroke:var(--top);opacity:.75}
 .fig .ab circle{fill:light-dark(#3f4a78,#c9d3f0)}.fig .ab text{fill:light-dark(#fff,#262a4f);font:700 6.5px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle;dominant-baseline:central}
 .ntr{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:10px}.nt{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:color-mix(in srgb,var(--bg) 70%,transparent)}.nt b{display:flex;align-items:center;gap:8px;font-size:16px}.nt span{font-size:14px;color:var(--mute)}.nt small{font-size:13px;color:var(--ink)}.nt a{color:var(--red)}.nw{font-style:normal;font-size:11.5px;background:var(--rose);color:#fff;border-radius:999px;padding:1px 8px}
+.ni{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav .ns{display:none}
+@media(max-width:700px){nav{position:fixed;inset:auto 0 0 0;z-index:60;margin:0;border-radius:18px 18px 0 0;display:flex;gap:0;overflow:visible;justify-content:space-around;padding:4px 2px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -2px 12px rgb(217 70 127/.08)}
+nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:5px 0;min-height:50px;font-size:10.5px;font-weight:600;border-radius:12px}
+nav a[aria-current=true]{background:transparent;box-shadow:none;color:var(--rose)}nav a[aria-current=true] .ni{stroke-width:2.2}
+.ni{display:block}nav .nf{display:none}nav .ns{display:block;white-space:nowrap}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}header{position:relative;z-index:70}}
+@media(max-width:700px) and (max-height:820px){.slide .figw{width:84px}.slide .shead{margin-bottom:6px}header .wrap{padding-block:6px 0}header h1{font-size:25px}main{padding-top:4px}nav a{min-height:44px;padding:3px 0}.ctl .row{margin-top:6px}.slide{padding:10px 12px}#home-care{padding:10px 12px}#home-care .crow{margin-bottom:4px}#home-care .tri,#home-care .tn{margin-top:5px}}
 </style>
 </head>
 <body>
@@ -392,13 +399,13 @@ header::after{content:"";display:block;height:14px;background:url("data:image/sv
    <p id="quote">كل تمرين صغير اليوم خطوة كبيرة نحو نسختك الأقوى.</p>
   </div>
   <nav aria-label="الأقسام">
-   <a href="#today" data-v="today">تمرين اليوم</a>
-   <a href="#calendar" data-v="calendar">التقويم</a>
-   <a href="#plan" data-v="plan">الجدول الأسبوعي</a>
-   <a href="#goal" data-v="goal">هدفي ومساري</a>
-   <a href="#care" data-v="care">عنايتي</a>
-   <a href="#news" data-v="news">جديد الاهتمامات</a>
-   <a href="#period" data-v="period">دورتي</a>
+   <a href="#today" data-v="today"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span class="nf">تمرين اليوم</span><span class="ns">اليوم</span></a>
+   <a href="#calendar" data-v="calendar"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="nf">التقويم</span><span class="ns">التقويم</span></a>
+   <a href="#plan" data-v="plan"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span class="nf">الجدول الأسبوعي</span><span class="ns">الجدول</span></a>
+   <a href="#goal" data-v="goal"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="nf">هدفي ومساري</span><span class="ns">هدفي</span></a>
+   <a href="#care" data-v="care"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-3-7-6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4-3 7-7 10z"/></svg><span class="nf">عنايتي</span><span class="ns">عنايتي</span></a>
+   <a href="#news" data-v="news"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span class="nf">جديد الاهتمامات</span><span class="ns">الجديد</span></a>
+   <a href="#period" data-v="period"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11z"/></svg><span class="nf">دورتي</span><span class="ns">دورتي</span></a>
   </nav>
  </div>
 </header>
