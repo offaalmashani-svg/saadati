@@ -1414,5 +1414,5 @@ connect();
 document.getElementById('bk-out').onclick=()=>{const d=localStorage.getItem('yawmi-v1')||'{}',b=new Blob([d],{type:'application/json'}),a=document.createElement('a'),t=new Date();a.href=URL.createObjectURL(b);a.download='saadati-'+t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 document.getElementById('bk-in').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const v=JSON.parse(t);if(typeof v!=='object'||!v)throw 0;localStorage.setItem('yawmi-v1',JSON.stringify(v));location.reload()}).catch(()=>alert('الملف غير صالح'))};
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})</script></body>
 </html>
