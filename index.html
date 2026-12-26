@@ -391,6 +391,12 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}header{position:rel
 #fs .bar{width:100%;max-width:420px;height:10px;border-radius:5px}#fs .bar i{border-radius:5px}#fs .pips{justify-content:center}
 #fs .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}#fs .row button{min-height:54px;min-width:140px;font-size:17px}
 .fs-next{background:var(--card);border-radius:18px;padding:12px 16px;max-width:420px;width:100%}.fs-next p{margin:0 0 8px;color:var(--ink);font-size:16px}
+.kc-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:8px}.kc-f select{width:100%}
+.kc-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.kc-n>div{background:var(--card);border-radius:16px;padding:10px 12px}
+.kc-n>div.on{outline:2px solid var(--sun)}.kc-n small{display:block;color:var(--mute);font-size:13px}.kc-n b{font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
+.kc-x{color:var(--mute);font-size:14px;margin:8px 0 0}.kc-p{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.kc-p li{display:flex;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}.kc-p li b{color:var(--red);font-weight:600;white-space:nowrap}.kc-p li span{flex:1}
+.kc-p li em{font-style:normal;color:var(--mute);display:block;font-size:12px}.kc-d{background:color-mix(in srgb,var(--sun) 14%,var(--bg));border-radius:14px;padding:10px 12px;margin-top:10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -600,6 +606,18 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}header{position:rel
      <p class="note">صوّري نفسك بنفس المكان والإضاءة والوقفة والملابس، من الأمام والجانب. اضغطي على الصورة لتغييرها.</p>
     </div>
    </div>
+  </div>
+  <div class="panel kc" id="kc">
+   <h3>سعراتي اليومية 🍽️ <small>محسوبة من وزنك وطولك وعمرك</small></h3>
+   <div class="kc-f">
+    <label>الطول (سم)<input type="text" id="kc-h" inputmode="decimal" autocomplete="off"></label>
+    <label>العمر<input type="text" id="kc-a" inputmode="numeric" autocomplete="off"></label>
+    <label>الحركة<select id="kc-act"><option value="1.2">قليلة</option><option value="1.375">خفيفة + تمرين</option><option value="1.55">كثيرة</option></select></label>
+    <label>هدفي<select id="kc-g"><option value="cut">نقص الوزن</option><option value="keep">الحفاظ عليه</option></select></label>
+   </div>
+   <div id="kc-out"></div>
+   <div id="kc-plan"></div>
+   <p class="note">تقدير عام بمعادلة Mifflin-St Jeor، وليس بديلاً عن أخصائية تغذية. في الحمل أو الرضاعة أو مع حالة صحية استشيري المختصة قبل أي دايت.</p>
   </div>
   <div class="grid">
    <div class="panel">
@@ -1201,7 +1219,33 @@ const JM=[['w','الوزن','كغ'],['waist','الخصر','سم'],['hip','الأ
 function jrStart(){return S.jr.start||S.profile?.start||Object.keys(S.logs).filter(k=>S.logs[k]?.done||S.logs[k]?.w).sort()[0]||ymd(today())}
 function jrDay(){return dd(today(),parse(jrStart()))+1}
 function jrDue(){const ks=Object.keys(S.jr.m||{}).sort();return !ks.length||dd(today(),parse(ks[ks.length-1]))>=7}
-function renderJourney(){if(!$('jr'))return;const n=jrDay(),st=jrStart();
+/* daily calories + meal ideas */
+const MEALS=[
+ [['فطور','شوفان بالحليب قليل الدسم + موزة صغيرة + ملعقة صغيرة زبدة فول سوداني',350],['غداء','صدر دجاج مشوي ١٢٠غ + نصف كوب رز بسمتي + سلطة كبيرة',450],['سناك','زبادي يوناني + حفنة توت',150],['عشاء','شوربة عدس + سلطة',300],['مشروب','ماء بالليمون والنعناع، وشاي أخضر بعد الغداء',0]],
+ [['فطور','بيضتان مسلوقتان + رغيف بر صغير + خيار وطماطم',320],['غداء','كنعد مشوي + خضار مشوية + نصف كوب رز',450],['سناك','تفاحة + ١٠ حبات لوز',170],['عشاء','لبنة قليلة الدسم + خبز بر صغير + خضار',280],['مشروب','لبن (روب) خفيف بالنعناع',90]],
+ [['فطور','لبنة بالزعتر وملعقة صغيرة زيت زيتون + خبز بر',330],['غداء','مكبوس دجاج: كوب رز فقط + قطعة دجاج بدون جلد + سلطة',500],['سناك','٣ تمرات + كوب حليب قليل الدسم',200],['عشاء','سلطة تونة بالماء مع حمص وخضار',320],['مشروب','شاي بالحليب قليل الدسم بدون سكر',50]],
+ [['فطور','سموذي: حليب قليل الدسم + موزة + سبانخ + ملعقة شوفان',300],['غداء','لحم قليل الدهن ١٠٠غ + خضار مطبوخة + نصف كوب رز',480],['سناك','زبادي + ملعقة صغيرة عسل',150],['عشاء','أومليت بيضتين بالخضار + خبز بر',300],['مشروب','ماء منقوع بالخيار والنعناع',0]],
+ [['فطور','نصف كوب فول + خبز بر + خضار',350],['غداء','شوربة خضار + دجاج مشوي مع خس وطماطم',420],['سناك','برتقالة + قطعة جبن قليل الدسم',160],['عشاء','شاورما دجاج منزلية بخبز بر وصوص زبادي',400],['مشروب','شاي زنجبيل وقرفة بدون سكر',0]],
+ [['فطور','زبادي يوناني + ٣ ملاعق شوفان + توت',280],['غداء العائلة','نصف الصحن خضار وسلطة، ربعه بروتين، ربعه رز',600],['سناك','كوب فواكه مقطعة',100],['عشاء','شوربة عدس خفيفة',250],['مشروب','ماء كثير، وشاي أخضر بعد الغداء',0]],
+ [['فطور','توست بر + ربع حبة أفوكادو + بيضة',340],['غداء','سلطة برغل بالدجاج والخضار',450],['سناك','تمرتان + ٥ حبات جوز',150],['عشاء','فيليه سمك مشوي + خضار',320],['مشروب','كوب حليب دافئ بالقرفة قبل النوم',100]]];
+function kcLastW(){const m=S.jr.m||{},ks=Object.keys(m).filter(k=>m[k].w!=null).sort();return ks.length?m[ks[ks.length-1]].w:null}
+function kcCalc(){const b=S.jr.body||{},w=kcLastW();if(!w||!b.h||!b.a)return null;
+ const bmr=10*w+6.25*b.h-5*b.a-161,keep=Math.round(bmr*(+b.act||1.375)/10)*10,def=Math.min(500,Math.round(keep*.2/10)*10),cut=Math.max(1200,keep-def);
+ return{w,bmr:Math.round(bmr),keep,cut,pro:Math.round(w*1.4),water:Math.round(w*.033*10)/10}}
+function renderKcal(){if(!$('kc'))return;const b=S.jr.body||{},ae=document.activeElement;
+ if(ae!==$('kc-h'))$('kc-h').value=b.h?ar(b.h):'';if(ae!==$('kc-a'))$('kc-a').value=b.a?ar(b.a):'';$('kc-act').value=b.act||'1.375';$('kc-g').value=b.g||'cut';
+ const c=kcCalc(),w=kcLastW(),out=$('kc-out'),pl=$('kc-plan');
+ if(!c){out.innerHTML='<p class="kc-x">'+(!w?'سجّلي وزنك في «قياساتي» فوق، ':'')+(!b.h||!b.a?'واكتبي طولك وعمرك، ':'')+'وتظهر لك سعرات اليوم.</p>';pl.innerHTML='';return}
+ const g=b.g||'cut',tgt=g==='cut'?c.cut:c.keep;
+ out.innerHTML='<div class="kc-n"><div class="'+(g==='keep'?'on':'')+'"><small>للحفاظ على وزنك</small><b>'+ar(c.keep)+'</b> سعرة</div><div class="'+(g==='cut'?'on':'')+'"><small>للنقص بهدوء (≈ ٠٫٣–٠٫٥ كغ أسبوعياً)</small><b>'+ar(c.cut)+'</b> سعرة</div></div>'+
+  '<p class="kc-x">على وزنك الأخير '+ar(c.w)+' كغ · بروتين ≈ '+ar(c.pro)+' غ يومياً · ماء ≈ '+ar(c.water).replace('.','٫')+' لتر</p>';
+ const d=today(),M=MEALS[d.getDay()],sum=M.reduce((n,x)=>n+x[2],0),gap=tgt-sum,wk=planFor(d).ex.length>0;
+ let extra='';if(gap>=150)extra='<li><span>إضافة لتصلي لهدفك<em>'+(gap>=300?'موزة + ملعقة زبدة فول سوداني، أو ساندويتش لبنة صغير':'حفنة مكسرات صغيرة أو كوب حليب قليل الدسم')+'</em></span><b>≈ '+ar(Math.round(gap/50)*50)+'</b></li>';
+ pl.innerHTML='<div class="kc-d"><b>مقترح اليوم</b> · قرابة '+ar(sum+(gap>=150?Math.round(gap/50)*50:0))+' سعرة'+(gap<-100?' (قلّلي الرز إلى ربع كوب لتقتربي من هدفك)':'')+'</div><ul class="kc-p">'+M.map(x=>'<li><span>'+x[0]+'<em>'+x[1]+'</em></span><b>'+(x[2]?ar(x[2]):'٠')+'</b></li>').join('')+extra+
+  (wk?'<li><span>بعد التمرين<em>كوب لبن أو حليب قليل الدسم خلال ساعة، يساعد عضلاتك على التعافي</em></span><b>من ضمن المجموع</b></li>':'')+'</ul>'}
+function kcSave(){const h=num($('kc-h').value),a=num($('kc-a').value);S.jr={...S.jr,m:S.jr.m||{},body:{h:isNaN(h)?null:h,a:isNaN(a)?null:Math.round(a),act:$('kc-act').value,g:$('kc-g').value}};save('journey',S.jr);renderKcal()}
+['kc-h','kc-a'].forEach(i=>$(i).addEventListener('change',kcSave));['kc-act','kc-g'].forEach(i=>$(i).addEventListener('change',kcSave));
+function renderJourney(){renderKcal();if(!$('jr'))return;const n=jrDay(),st=jrStart();
  $('jr-day').textContent=n>30?'أتممتِ ٣٠ يوماً 🌿':'يوم '+ar(Math.max(1,n))+' من ٣٠';$('jr-bar').style.width=Math.min(100,Math.max(0,n)/30*100)+'%';
  if(document.activeElement!==$('jr-start'))$('jr-start').value=st;
  const ks=Object.keys(S.jr.m||{}).sort(),f=ks[0],l=ks[ks.length-1];
