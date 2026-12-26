@@ -397,6 +397,9 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}header{position:rel
 .kc-x{color:var(--mute);font-size:14px;margin:8px 0 0}.kc-p{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .kc-p li{display:flex;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}.kc-p li b{color:var(--red);font-weight:600;white-space:nowrap}.kc-p li span{flex:1}
 .kc-p li em{font-style:normal;color:var(--mute);display:block;font-size:12px}.kc-d{background:color-mix(in srgb,var(--sun) 14%,var(--bg));border-radius:14px;padding:10px 12px;margin-top:10px;font-size:14px}
+#mp .mp-s{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}#mp .mp-s li{background:var(--card);border-radius:12px;padding:8px 10px;font-size:14px}#mp .mp-s li b{color:var(--ink)}
+#mp .mp-w{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}#mp .mp-w th,#mp .mp-w td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:center}#mp .mp-w th{color:var(--mute);font-weight:500}#mp .mp-w tr.on td{background:color-mix(in srgb,var(--sun) 12%,var(--bg))}
+#mp h4{margin:14px 0 4px;font-size:15px;color:var(--ink)}#mp ol{list-style:arabic-indic;margin:4px 0 0;padding-inline-start:20px;font-size:14px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -618,6 +621,10 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}header{position:rel
    <div id="kc-out"></div>
    <div id="kc-plan"></div>
    <p class="note">تقدير عام بمعادلة Mifflin-St Jeor، وليس بديلاً عن أخصائية تغذية. في الحمل أو الرضاعة أو مع حالة صحية استشيري المختصة قبل أي دايت.</p>
+  </div>
+  <div class="panel kc" id="mp">
+   <h3>خطتي الشخصية 🎯 <small>تُبنى من قياساتك، وتظهر لك وحدك</small></h3>
+   <div id="mp-b"></div>
   </div>
   <div class="grid">
    <div class="panel">
@@ -1243,9 +1250,34 @@ function renderKcal(){if(!$('kc'))return;const b=S.jr.body||{},ae=document.activ
  let extra='';if(gap>=150)extra='<li><span>إضافة لتصلي لهدفك<em>'+(gap>=300?'موزة + ملعقة زبدة فول سوداني، أو ساندويتش لبنة صغير':'حفنة مكسرات صغيرة أو كوب حليب قليل الدسم')+'</em></span><b>≈ '+ar(Math.round(gap/50)*50)+'</b></li>';
  pl.innerHTML='<div class="kc-d"><b>مقترح اليوم</b> · قرابة '+ar(sum+(gap>=150?Math.round(gap/50)*50:0))+' سعرة'+(gap<-100?' (قلّلي الرز إلى ربع كوب لتقتربي من هدفك)':'')+'</div><ul class="kc-p">'+M.map(x=>'<li><span>'+x[0]+'<em>'+x[1]+'</em></span><b>'+(x[2]?ar(x[2]):'٠')+'</b></li>').join('')+extra+
   (wk?'<li><span>بعد التمرين<em>كوب لبن أو حليب قليل الدسم خلال ساعة، يساعد عضلاتك على التعافي</em></span><b>من ضمن المجموع</b></li>':'')+'</ul>'}
-function kcSave(){const h=num($('kc-h').value),a=num($('kc-a').value);S.jr={...S.jr,m:S.jr.m||{},body:{h:isNaN(h)?null:h,a:isNaN(a)?null:Math.round(a),act:$('kc-act').value,g:$('kc-g').value}};save('journey',S.jr);renderKcal()}
+function kcSave(){const h=num($('kc-h').value),a=num($('kc-a').value);S.jr={...S.jr,m:S.jr.m||{},body:{h:isNaN(h)?null:h,a:isNaN(a)?null:Math.round(a),act:$('kc-act').value,g:$('kc-g').value}};save('journey',S.jr);renderKcal();renderMyPlan()}
 ['kc-h','kc-a'].forEach(i=>$(i).addEventListener('change',kcSave));['kc-act','kc-g'].forEach(i=>$(i).addEventListener('change',kcSave));
-function renderJourney(){renderKcal();if(!$('jr'))return;const n=jrDay(),st=jrStart();
+/* personal plan from measurements (stays in the user's own data) */
+function renderMyPlan(){const box=$('mp-b');if(!box)return;const m=S.jr.m||{},ks=Object.keys(m).sort();
+ if(!ks.length){box.innerHTML='<p class="kc-x">سجّلي قياساتك الأولى في «قياساتي» فوق، وتُبنى خطتك منها.</p>';return}
+ const f=k=>{for(const d of ks)if(m[d][k]!=null)return m[d][k];return null},l=k=>{for(let i=ks.length-1;i>=0;i--)if(m[ks[i]][k]!=null)return m[ks[i]][k];return null};
+ const w0=f('w'),wN=l('w'),ws0=f('waist'),wsN=l('waist'),hp=l('hip'),b=S.jr.body||{},h=b.h,c=kcCalc();
+ const bmi=w0&&h?w0/((h/100)**2):null,lose=bmi==null||bmi>=22.5,wr=wsN&&h?wsN/h:null,fx=x=>ar(Math.round(x*10)/10).replace('.','٫');
+ const st=[];
+ if(wN)st.push('<li><b>الوزن:</b> '+fx(wN)+' كغ'+(bmi?' · مؤشر الكتلة '+fx(wN/((h/100)**2))+(bmi<18.5?' (أقل من الطبيعي)':bmi<25?' (طبيعي)':bmi<30?' (زيادة بسيطة)':' (زيادة)'):' · اكتبي طولك في «سعراتي» ليظهر مؤشر الكتلة')+'</li>');
+ if(wsN)st.push('<li><b>الخصر:</b> '+fx(wsN)+' سم '+(wsN<80?'ضمن الحد الصحي للسيدات (أقل من ٨٠)':wsN<88?'أعلى قليلاً من ٨٠، والخطة تركّز عليه':'أعلى من ٨٨، والأولوية لإنزاله')+(wr?' · نسبته لطولك '+fx(wr)+(wr<.5?' ممتازة':' (الهدف أقل من ٠٫٥)'):'')+'</li>');
+ if(hp&&wsN&&hp<wsN)st.push('<li>⚠️ قياس الأرداف ('+fx(hp)+') أصغر من الخصر، والمعتاد العكس. قيسيها عند أعرض نقطة في المؤخرة، والشريط موازٍ للأرض.</li>');
+ const start=parse(jrStart()),cur=Math.min(4,Math.max(1,Math.floor(dd(today(),start)/7)+1));
+ const near=(k,end)=>{let v=null;for(const d of ks.slice(1)){if(parse(d)<=end&&m[d][k]!=null)v=m[d][k]}return v};
+ let rows='<tr><td>البداية</td><td>'+(w0?fx(w0):'–')+'</td><td>'+(ws0?fx(ws0):'–')+'</td></tr>';for(let i=1;i<=4;i++){const end=addDays(start,i*7-1),tw=w0?(lose?w0-.4*i:w0):null,tws=ws0?ws0-.6*i:null,aw=parse(ks[0])<=end&&today()>=addDays(start,i*7-7)?near('w',end):null,aws=today()>=addDays(start,i*7-7)?near('waist',end):null;
+  rows+='<tr class="'+(i===cur?'on':'')+'"><td>'+ar(i)+'</td><td>'+(tw?fx(tw):'–')+(aw!=null&&i<=cur?'<br><small>'+fx(aw)+(tw&&aw<=tw+.05?' ✓':'')+'</small>':'')+'</td><td>'+(tws?fx(tws):'–')+(aws!=null&&i<=cur?'<br><small>'+fx(aws)+(tws&&aws<=tws+.05?' ✓':'')+'</small>':'')+'</td></tr>'}
+ const steps=cur<=2?'٨٠٠٠':'١٠٬٠٠٠';
+ box.innerHTML='<ul class="mp-s">'+st.join('')+'</ul>'+
+ '<h4>الهدف خلال ٤ أسابيع</h4><p class="kc-x">'+(lose?'نزول هادئ نحو ٠٫٤ كغ في الأسبوع، و٢ إلى ٣ سم من الخصر.':'وزنك مناسب، فالهدف شدّ الجسم: نفس الوزن تقريباً، و٢ إلى ٣ سم أقل من الخصر.')+' الرقم الصغير تحت الهدف هو قياسك الفعلي.</p>'+
+ '<table class="mp-w"><tr><th>الأسبوع</th><th>الوزن (كغ)</th><th>الخصر (سم)</th></tr>'+rows+'</table>'+
+ '<h4>يومياً · الأسبوع '+ar(cur)+'</h4><ol>'+
+  '<li>السعرات: '+(c?'<b>'+ar(lose?c.cut:c.keep)+'</b> سعرة، والبروتين نحو '+ar(c.pro)+' غ (بيض، دجاج، سمك، لبن، عدس)':'اكتبي طولك وعمرك في «سعراتي اليومية» لتظهر سعراتك')+'</li>'+
+  '<li>'+steps+' خطوة، ومشي ١٠ دقائق بعد العشاء</li>'+
+  '<li>تمرين اليوم من «اليوم»'+(cur>=3?'، وزيدي جولة إضافية لتمارين البطن والأرداف':'')+'</li>'+
+  '<li>ماء '+(c?fx(c.water):'٢')+' لتر، ونوم ٧ إلى ٨ ساعات</li>'+
+  '<li>قللي السكر والمقليات والعصائر، والتمر ٣ حبات في اليوم</li></ol>'+
+ '<h4>كل أسبوع</h4><ol><li>قيسي بنفس اليوم صباحاً قبل الأكل وسجّلي في «قياساتي»</li><li>إذا لم يتحرك الوزن ولا الخصر أسبوعين، قللي ١٠٠ سعرة أو زيدي ٢٠٠٠ خطوة</li><li>الفخذ والذراع يتحسنان مع نزول الدهون والتمرين معاً، فلا يوجد حرق موضعي لمنطقة واحدة</li></ol>'}
+function renderJourney(){renderKcal();renderMyPlan();if(!$('jr'))return;const n=jrDay(),st=jrStart();
  $('jr-day').textContent=n>30?'أتممتِ ٣٠ يوماً 🌿':'يوم '+ar(Math.max(1,n))+' من ٣٠';$('jr-bar').style.width=Math.min(100,Math.max(0,n)/30*100)+'%';
  if(document.activeElement!==$('jr-start'))$('jr-start').value=st;
  const ks=Object.keys(S.jr.m||{}).sort(),f=ks[0],l=ks[ks.length-1];
