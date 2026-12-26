@@ -380,6 +380,17 @@ nav a[aria-current=true]{background:transparent;box-shadow:none;color:var(--rose
 .ni{display:block}nav .nf{display:none}nav .ns{display:block;white-space:nowrap}
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}header{position:relative;z-index:70}}
 @media(max-width:700px) and (max-height:820px){.slide .figw{width:84px}.slide .shead{margin-bottom:6px}header .wrap{padding-block:6px 0}header h1{font-size:25px}main{padding-top:4px}nav a{min-height:44px;padding:3px 0}.ctl .row{margin-top:6px}.slide{padding:10px 12px}#home-care{padding:10px 12px}#home-care .crow{margin-bottom:4px}#home-care .tri,#home-care .tn{margin-top:5px}}
+#fs{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));text-align:center;overflow:auto}
+#fs[hidden],#fs [hidden]{display:none!important}body.fsopen{overflow:hidden}
+.fs-x{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;cursor:pointer}
+.fs-c{color:var(--mute);margin:0;font-size:15px}#fs h2{margin:0;font-size:26px;color:var(--ink)}
+.fs-fig .figw{width:min(44vw,180px);margin:auto}.fs-fig .badge{display:none}
+.fs-clock b{display:block;font-size:min(20vw,92px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fs-clock.rest b{color:var(--sun)}.fs-clock.fin b{color:var(--red);font-size:min(13vw,60px)}
+.fs-clock span{display:block;margin-top:8px;color:var(--mute);font-size:16px;max-width:420px}
+#fs .bar{width:100%;max-width:420px;height:10px;border-radius:5px}#fs .bar i{border-radius:5px}#fs .pips{justify-content:center}
+#fs .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}#fs .row button{min-height:54px;min-width:140px;font-size:17px}
+.fs-next{background:var(--card);border-radius:18px;padding:12px 16px;max-width:420px;width:100%}.fs-next p{margin:0 0 8px;color:var(--ink);font-size:16px}
 </style>
 </head>
 <body>
@@ -652,6 +663,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}header{position:rel
  <div><h2 id="c-h">أحسنت!</h2><p id="c-p"></p><button id="c-close">شكراً، أكمل</button></div>
 </div>
 
+<div id="fs" hidden role="dialog" aria-label="العدّاد"><button class="fs-x" type="button" id="fs-x" aria-label="تصغير العدّاد">✕</button><p class="fs-c"></p><h2></h2><div class="fs-fig"></div><div class="fs-clock"><b></b><span></span></div><div class="pips"></div><div class="bar"><i></i></div><div class="row fs-btns"><button class="pri" type="button" id="fs-play"></button><button class="sec" type="button" id="fs-skip">أنهيته</button></div><div class="fs-next" hidden><p></p><div class="row"><button class="pri" type="button" id="fs-go">ابدأ التالي</button><button class="sec" type="button" id="fs-share" hidden>شاركي إنجازك 💪</button></div></div></div>
 <script>
 {
 /* animated exercise figures: poses = hip, torso angle, hand & foot targets, solved with 2-bone IK */
@@ -1272,17 +1284,49 @@ function upd(si){const el=$('car').children[si];if(!el||!el.querySelector('.ctl'
  if(!sp.warm){const pp=q('.pips');pp.innerHTML=Array.from({length:sp.sets},(_,n)=>'<i class="'+(st.phase==='done'||n<st.set-1||(n===st.set-1&&st.phase==='rest')?'d':n===st.set-1&&st.phase==='work'?'c':'')+'">'+'المجموعة '+ar(n+1)+'</i>').join('')}
  q('.clock b').textContent=big;q('.clock span').textContent=lab;q('.bar i').style.width=Math.max(0,Math.min(100,pct))+'%';
  const p=q('[data-play]');p.hidden=st.phase==='done';p.textContent=run?'إيقاف مؤقت':(st.phase==='idle'&&st.left===sp.secs&&st.set===1)?(sp.warm?'ابدأ الإحماء':'ابدأ'):'متابعة';
- const sk=q('[data-skip]');sk.textContent='أنهيته';sk.hidden=st.phase==='done'}
-function play(si){const st=stOf(si);if(st.phase==='done')return;if(runSi===si){runSi=null;upd(si);return}
- const prev=runSi;runSi=si;if(prev!=null)upd(prev);if(st.phase==='idle')st.phase='work';upd(si)}
+ const sk=q('[data-skip]');sk.textContent='أنهيته';sk.hidden=st.phase==='done';fsMirror(si,big,lab,pct,st,el)}
+function play(si){const st=stOf(si);if(st.phase==='done')return;if(runSi===si){runSi=null;upd(si);wakeSync();return}
+ const prev=runSi;runSi=si;if(prev!=null)upd(prev);if(st.phase==='idle')st.phase='work';if(fsSi!==si)fsOpen(si);else upd(si);wakeSync()}
+/* full-screen timer, screen awake, sounds */
+let AC=null,fsSi=null,wl=null,wlBusy=false;
+function acx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}return AC}
+function unlockAudio(){const a=acx();if(!a)return;try{const b=a.createBuffer(1,1,22050),x=a.createBufferSource();x.buffer=b;x.connect(a.destination);x.start(0)}catch(e){}}
+function snd(kind){const a=acx();if(!a)return;const seq=kind==='next'?[[660,0,.2],[880,.22,.2],[1175,.44,.45]]:kind==='end'?[[784,0,.2],[988,.22,.2],[1319,.44,.6]]:[[880,0,.18],[880,.28,.3]];
+ try{seq.forEach(([f,t,d])=>{const o=a.createOscillator(),g=a.createGain(),st=a.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(.6,st+.02);g.gain.exponentialRampToValueAtTime(.0001,st+d);o.connect(g);g.connect(a.destination);o.start(st);o.stop(st+d+.05)})}catch(e){}}
+async function wakeSync(){const want=fsSi!=null||runSi!=null;if(wlBusy||!navigator.wakeLock)return;wlBusy=true;
+ try{if(want&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!want&&wl){const w=wl;wl=null;await w.release()}}catch(e){}wlBusy=false}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeSync()});
+function nextSi(si){const n=$('car').children.length-2;for(let k=si+1;k<=n;k++)if(stOf(k).phase!=='done')return k;return null}
+function slideName(si){return si===0?'الإحماء':spec(si).e.n}
+function fsOpen(si){const f=$('fs'),sp=spec(si),n=$('car').children.length-2;fsSi=si;
+ f.querySelector('.fs-c').textContent=si===0?'قبل البدء':'تمرين '+ar(si)+' من '+ar(n);f.querySelector('h2').textContent=slideName(si);
+ f.querySelector('.fs-fig').innerHTML=figSVG(si===0?'jacks':sp.e.f,'');initFigs(f);f.querySelector('.fs-next').hidden=true;f.querySelector('.fs-btns').hidden=false;
+ f.hidden=false;document.body.classList.add('fsopen');upd(si);wakeSync()}
+function fsClose(){$('fs').hidden=true;document.body.classList.remove('fsopen');const si=fsSi;fsSi=null;if(si!=null)goSlide(si);wakeSync()}
+function fsMirror(si,big,lab,pct,st,el){if(fsSi!==si)return;const f=$('fs'),c=f.querySelector('.fs-clock');
+ c.className='fs-clock'+(st.phase==='rest'?' rest':st.phase==='done'?' fin':'');c.querySelector('b').textContent=big;c.querySelector('span').textContent=lab;
+ f.querySelector('.bar i').style.width=Math.max(0,Math.min(100,pct))+'%';f.querySelector('.pips').innerHTML=el.querySelector('.pips').innerHTML;
+ $('fs-play').textContent=el.querySelector('[data-play]').textContent;f.querySelector('.fs-btns').hidden=st.phase==='done'}
+function fsDone(si){if(fsSi!==si)return;const f=$('fs'),nx=nextSi(si),box=f.querySelector('.fs-next');box.hidden=false;
+ if(nx!=null){box.querySelector('p').textContent='التالي: '+slideName(nx);$('fs-share').hidden=true;$('fs-go').textContent='ابدأ التالي';$('fs-go').dataset.n=nx;snd('next')}
+ else{box.querySelector('p').textContent='أنهيتِ كل تمارين اليوم 🎉';$('fs-share').hidden=false;$('fs-go').textContent='إنهاء';$('fs-go').dataset.n='';snd('end')}}
+$('fs-x').onclick=fsClose;$('fs-share').onclick=()=>shareDone(ymd(today()));
+$('fs-play').onclick=()=>{unlockAudio();play(fsSi)};
+$('fs-skip').onclick=()=>{const si=fsSi;skipSlide(si);upd(si);fsDone(si)};
+$('fs-go').onclick=()=>{const n=$('fs-go').dataset.n;if(n===''){fsClose();goSlide($('car').children.length-1,false);const fb=document.querySelector('#car [data-finish]');if(fb)fb.click();return}const k=+n;goSlide(k,false);fsOpen(k);unlockAudio();play(k)};
+function shareText(k){const d=parse(k),pl=planFor(d),L=S.logs[k]||{},n=(L.ex||[]).length||pl.ex.length,dn=Object.keys(S.logs).filter(x=>isDone(x)).length;
+ return 'أنهيت تمرين اليوم ✅💪\n'+pl.t+' · '+ar(n)+' تمارين · '+ar(pl.min+5)+' دقيقة\n'+fmtD(d)+(dn>1?'\nهذا تمريني رقم '+ar(dn)+' 🌷':'')+'\n#سعادتي'}
+function shareDone(k){const t=shareText(k),ok=m=>{const e=$('share-ok');if(e)e.textContent=m};
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});
+ else (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>ok('نُسخ الخبر ✓ الصقيه في الواتساب أو أي مكان')).catch(()=>ok(t))}
 function resetSlide(si){if(runSi===si)runSi=null;ST[si]={set:1,phase:'idle',left:spec(si).secs};upd(si)}
 function markSlide(si){const k=ymd(today()),log={...(S.logs[k]||{})};if(si===0)log.w=true;else{const s=new Set(log.ex||[]);s.add(si-1);log.ex=[...s]}setLog(k,log)}
 function skipSlide(si){const st=stOf(si);if(runSi===si)runSi=null;if(st.phase==='done')return;st.phase='done';markSlide(si)}
 setInterval(()=>{if(runSi==null)return;const si=runSi,st=stOf(si),sp=spec(si);st.left--;
  if(st.left<=0){try{navigator.vibrate?.(200)}catch(e){}
-  if(st.phase==='work'&&st.set<sp.sets){st.phase='rest';st.left=REST}
-  else if(st.phase==='rest'){st.phase='work';st.set++;st.left=sp.secs}
-  else{st.phase='done';st.left=0;runSi=null;markSlide(si);return}}
+  if(st.phase==='work'&&st.set<sp.sets){st.phase='rest';st.left=REST;snd('go')}
+  else if(st.phase==='rest'){st.phase='work';st.set++;st.left=sp.secs;snd('go')}
+  else{st.phase='done';st.left=0;runSi=null;markSlide(si);upd(si);fsDone(si);if(fsSi==null)snd(nextSi(si)!=null?'next':'end');wakeSync();return}}
  upd(si)},1000);
 function renderToday(){
  const key=ymd(today()),d=today(),pl=planFor(d),log=S.logs[key]||{},chk=log.ex||[],lv=S.level,done=isDone(key);
@@ -1294,7 +1338,7 @@ function renderToday(){
   pl.ex.forEach((e,i)=>{const r=pl.rest?e.r:Math.round(e.r*MUL[lv]),on=chk.includes(i);
    sl.push('<article class="slide'+(on?' ok':'')+'" data-i="'+i+'"><div class="shead">'+figSVG(e.f,(pl.rest?'':ar(SETS[lv])+'×')+ar(r))+'<div><p class="cnt">تمرين '+ar(i+1)+' من '+ar(pl.ex.length)+'</p><h3>'+e.n+'</h3><p class="reps">'+(pl.rest?ar(r)+' '+e.u:ar(SETS[lv])+' مجموعات × '+ar(r)+' '+e.u)+'</p></div></div><p class="how">'+e.h+'</p>'+ctlHTML(i+1)+'</article>')});
   const n=chk.length;
-  sl.push('<article class="slide end">'+(done?'<h3>أنهيت تمرين اليوم</h3><p class="big">'+ar(pl.ex.length)+' / '+ar(pl.ex.length)+'</p><p class="how">أحسنت! تقدمت خطوة على مسارك. لا تنسَ الماء والإطالة، وعنايتك بعد التمرين.</p><div class="row"><a class="pri" href="#care" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none">عنايتي بعد التمرين</a><button class="sec" data-undo="'+key+'">تراجع</button></div>':
+  sl.push('<article class="slide end">'+(done?'<h3>أنهيت تمرين اليوم</h3><p class="big">'+ar(pl.ex.length)+' / '+ar(pl.ex.length)+'</p><p class="how">أحسنت! تقدمت خطوة على مسارك. لا تنسَ الماء والإطالة، وعنايتك بعد التمرين.</p><div class="row"><a class="pri" href="#care" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none">عنايتي بعد التمرين</a><button class="sec" data-undo="'+key+'">تراجع</button></div><div class="row" style="margin-top:10px"><button class="pri share" data-share="'+key+'">شاركي إنجازك 💪</button></div><p class="note" id="share-ok"></p>':
    '<h3>نهاية تمرين اليوم</h3><p class="big">'+ar(n)+' / '+ar(pl.ex.length)+'</p><p class="how">'+(n<pl.ex.length?'يمكنك إنهاء اليوم الآن أو الرجوع لإكمال ما فاتك.':'أكملت كل التمارين!')+'</p><div class="row"><button class="pri" data-finish="'+key+'">أنهيت التمرين</button></div>')+'</article>');
   names=['الإحماء',...pl.ex.map(e=>e.n),'النهاية']}
  const car=$('car');car.innerHTML=sl.join('');
@@ -1378,7 +1422,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='sh-all'){if(finishSlot(sheetId))closeSheet()}
  if(b.dataset.fin)finishSlot(b.dataset.fin);
  if(b.id==='th-btn')applyTheme(b.classList.contains('sun')?'light':'dark');
- if(b.dataset.play!==undefined)play(+b.dataset.play);
+ if(b.dataset.share){shareDone(b.dataset.share);return}
+ if(b.dataset.play!==undefined){unlockAudio();play(+b.dataset.play)}
  if(b.dataset.reset!==undefined)resetSlide(+b.dataset.reset);
  if(b.dataset.skip!==undefined)skipSlide(+b.dataset.skip)});
 $('m-prev').onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1);renderCal();initFigs($('cal-day'))};
